@@ -39,6 +39,7 @@ jobs:
       - name: 检出标签
         uses: actions/checkout@v6
         with:
+          fetch-depth: 0
           ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
 
       - name: 安装 .NET SDK
@@ -79,8 +80,6 @@ jobs:
           dotnet test test/W.EntityFrameworkCore.Dameng.WDriver.Tests/W.EntityFrameworkCore.Dameng.WDriver.Tests.csproj --configuration Release --no-build --no-restore
 
       - name: 打包
-        env:
-          PACKAGE_VERSION: ${{ steps.version.outputs.value }}
         run: >-
           dotnet pack
           src/W.EntityFrameworkCore.Dameng.WDriver/W.EntityFrameworkCore.Dameng.WDriver.csproj
@@ -88,7 +87,11 @@ jobs:
           --no-build
           --no-restore
           --output "${{ runner.temp }}/packages"
-          -p:WDriverPackageVersion="$PACKAGE_VERSION"
+
+      - name: 核验标签来源、包版本和 EF 依赖
+        env:
+          TAG_NAME: ${{ inputs.tag || github.ref_name }}
+        run: python3 scripts/ci/verify-release.py "$TAG_NAME" "${{ runner.temp }}/packages"
 
       - name: 校验包与基础包依赖
         id: package

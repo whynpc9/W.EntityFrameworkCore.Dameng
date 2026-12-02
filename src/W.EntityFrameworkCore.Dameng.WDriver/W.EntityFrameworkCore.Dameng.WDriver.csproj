@@ -2,12 +2,12 @@
   <PropertyGroup>
     <AssemblyName>W.EntityFrameworkCore.Dameng.WDriver</AssemblyName>
     <RootNamespace>W.EntityFrameworkCore.Dameng.WDriver</RootNamespace>
-    <VersionPrefix>0.6.0</VersionPrefix>
-    <!-- 发行工作流只覆盖扩展包版本，避免全局 PackageVersion 污染基础包引用版本。 -->
+    <VersionPrefix>10.0.0</VersionPrefix>
+    <!-- 本地独立打包可只覆盖扩展包版本，保留基础包精确引用。 -->
     <PackageVersion Condition="'$(WDriverPackageVersion)' != ''">$(WDriverPackageVersion)</PackageVersion>
     <PackageId>W.EntityFrameworkCore.Dameng.WDriver</PackageId>
     <Title>W.DamengProvider driver for the unofficial Dameng EF Core 10 provider</Title>
-    <Description>Runs the W.EntityFrameworkCore.Dameng provider on the W.DamengProvider ADO.NET driver (asynchronous network I/O, cancellation, failure outcomes, 100ns temporal precision). Select it with UseDamengWithWDriver.</Description>
+    <Description>Runs the Dameng provider for Entity Framework Core 10 (.NET 10) on the W.DamengProvider ADO.NET driver (asynchronous network I/O, cancellation, failure outcomes, 100ns temporal precision). Select it with UseDamengWithWDriver.</Description>
     <PackageTags>entity-framework-core;efcore;dameng;dm8;database-provider;w-damengprovider</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
