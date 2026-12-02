@@ -18,6 +18,7 @@ Agent 执行达梦 SQL 或迁移时，还应阅读 [dameng-sql](../skills/dameng
 
 - `main` 维护 EF Core 10 LTS，`release/ef11` 维护 EF Core 11。通用修复先进入受影响的 LTS 分支，再移入 EF 11 分支；每条线保存独立锁文件和验收记录。
 - 从对应分支的已验收提交推送基础包标签 `v<版本>`，确认 NuGet.org 可还原后，再推送同一提交的 `wdriver-v<版本>`。W 单独发补丁时仍精确依赖已验证的基础包版本。GitHub 的 Latest 指向 LTS 基础包的最新稳定版。
+- [10.0.0 发布记录](release-10.0.0.md)包含迁移锁修复、双驱动实库验收以及 NuGet.org 签名包核验结果。
 - [0.6.0 双包正式版](release-0.6.0.md)记录公开包、验收结果及已知限制。
 
 ## 历史发布记录
