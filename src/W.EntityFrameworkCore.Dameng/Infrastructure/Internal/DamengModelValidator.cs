@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using W.EntityFrameworkCore.Dameng.Storage.Internal;
 
 namespace W.EntityFrameworkCore.Dameng.Infrastructure.Internal;
@@ -57,6 +58,18 @@ internal sealed class DamengModelValidator(
         }
     }
 
+    protected override void ValidateIndex(
+        IIndex index,
+        IDiagnosticsLogger<DbLoggerCategory.Model.Validation> logger)
+    {
+        base.ValidateIndex(index, logger);
+
+        if (index.IsJsonIndex())
+        {
+            throw new NotSupportedException("Dameng does not support indexes on JSON paths.");
+        }
+    }
+
     private static void ValidateCompatibleGeneration(
         IProperty property,
         IProperty duplicateProperty,
@@ -90,7 +103,7 @@ internal sealed class DamengModelValidator(
     private static void ValidateLobKeysAndIndexes(IModel model)
     {
         foreach (var property in model.GetEntityTypes()
-                     .SelectMany(entityType => entityType.GetDeclaredProperties()))
+                     .SelectMany(entityType => entityType.GetFlattenedDeclaredProperties()))
         {
             var isKey = property.IsKey();
             var isIndex = property.GetContainingIndexes().Any();
@@ -133,14 +146,17 @@ internal sealed class DamengModelValidator(
         foreach (var entityType in model.GetEntityTypes())
         {
             var table = StoreObjectIdentifier.Create(entityType, StoreObjectType.Table);
-            if (table is null)
+            foreach (var property in entityType.GetFlattenedDeclaredProperties().Where(property => property.IsKey()))
             {
-                continue;
-            }
+                if (property.DeclaringType is IComplexType
+                    && property.GetDamengValueGenerationStrategy() is not DamengValueGenerationStrategy.None)
+                {
+                    throw new NotSupportedException(
+                        "Dameng does not support a store generation strategy on complex key property "
+                        + $"'{property.DeclaringType.DisplayName()}.{property.Name}'. Generate its value on the client.");
+                }
 
-            foreach (var property in entityType.GetDeclaredProperties())
-            {
-                if (!property.IsKey()
+                if (table is null
                     || property.ValueGenerated
                         is not (ValueGenerated.OnAdd or ValueGenerated.OnAddOrUpdate)
                     || property.GetDamengValueGenerationStrategy(table.Value)

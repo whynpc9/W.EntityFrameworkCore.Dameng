@@ -38,7 +38,7 @@ public abstract class DamengIdentitySnapshotTestBase(ITestOutputHelper output)
         var projectName = GetType().Assembly.GetName().Name!;
         using var lockFile = JsonDocument.Parse(File.ReadAllText(
             Path.Combine(repository, "test", projectName, "packages.lock.json")));
-        var packages = lockFile.RootElement.GetProperty("dependencies").GetProperty("net10.0");
+        var packages = lockFile.RootElement.GetProperty("dependencies").GetProperty("net11.0");
         var efVersion = ResolvedVersion(packages, "Microsoft.EntityFrameworkCore.Relational");
         var providerAssemblies = ProviderAssemblies;
         var pinnedDriver = PinnedDriver;
@@ -68,7 +68,7 @@ public abstract class DamengIdentitySnapshotTestBase(ITestOutputHelper output)
             new XElement("Project", new XAttribute("Sdk", "Microsoft.NET.Sdk"),
                 new XElement("PropertyGroup",
                     new XElement("OutputType", "Exe"),
-                    new XElement("TargetFramework", "net10.0"),
+                    new XElement("TargetFramework", "net11.0"),
                     new XElement("Nullable", "enable"),
                     new XElement("ImplicitUsings", "enable")),
                 references).Save(Path.Combine(directory, "IdentitySnapshot.csproj"));
@@ -79,7 +79,7 @@ public abstract class DamengIdentitySnapshotTestBase(ITestOutputHelper output)
             File.WriteAllText(Path.Combine(directory, "Program.cs"),
                 VerificationSource(ProviderName, seed, increment, propertySeed, propertyIncrement, scenario != "Default"));
 
-            var buildOutput = Path.Combine(directory, "bin", "Debug", "net10.0");
+            var buildOutput = Path.Combine(directory, "bin", "Debug", "net11.0");
             var consumer = Path.Combine(buildOutput, "IdentitySnapshot.dll");
             string[] singleNode = ["-m:1", "/nodeReuse:false", "/p:UseSharedCompilation=false"];
             async Task BuildAsync(string stage)

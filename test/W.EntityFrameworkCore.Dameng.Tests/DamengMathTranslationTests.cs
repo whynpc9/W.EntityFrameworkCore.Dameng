@@ -93,7 +93,8 @@ public sealed class DamengMathTranslationTests
             .ToQueryString();
         Assert.Contains("CAST(ABS(", nullable, StringComparison.Ordinal);
         Assert.Contains("FLOOR(", nullable, StringComparison.Ordinal);
-        Assert.Contains("IS NOT NULL", nullable, StringComparison.Ordinal);
+        // The translated functions propagate null, allowing EF11 to remove the redundant CASE.
+        Assert.DoesNotContain("CASE", nullable, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -149,7 +150,7 @@ public sealed class DamengMathTranslationTests
                 : (double?)null)
             .ToQueryString();
         Assert.Contains("LOG(", nullable, StringComparison.Ordinal);
-        Assert.Contains("IS NOT NULL", nullable, StringComparison.Ordinal);
+        Assert.DoesNotContain("CASE", nullable, StringComparison.Ordinal);
     }
 
     private static string ProjectionSql(MathContext context, string operation)

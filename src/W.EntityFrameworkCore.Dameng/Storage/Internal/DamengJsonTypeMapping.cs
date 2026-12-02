@@ -1,4 +1,3 @@
-using System.Data;
 using System.Data.Common;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -6,12 +5,11 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Storage;
-using Microsoft.EntityFrameworkCore.Storage.Json;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace W.EntityFrameworkCore.Dameng.Storage.Internal;
 
-internal sealed class DamengJsonTypeMapping : JsonTypeMapping
+internal sealed class DamengJsonTypeMapping : RelationalTypeMapping
 {
     private static readonly ValueConverter<JsonElement, string> JsonConverter = new(
         element => ToJson(element),
@@ -68,7 +66,7 @@ internal sealed class DamengJsonTypeMapping : JsonTypeMapping
         => element.ValueKind == JsonValueKind.Undefined ? default : element.Clone();
 }
 
-internal sealed class DamengStructuralJsonTypeMapping : JsonTypeMapping
+internal sealed class DamengStructuralJsonTypeMapping : StructuralJsonTypeMapping
 {
     private static readonly MethodInfo GetStringMethod =
         typeof(DbDataReader).GetRuntimeMethod(nameof(DbDataReader.GetString), [typeof(int)])!;

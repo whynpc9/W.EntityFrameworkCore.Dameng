@@ -2,7 +2,7 @@
 
 ## 范围与依赖方向
 
-`W.EntityFrameworkCore.Dameng` 是一个独立维护的 EF Core 10 关系数据库提供程序，
+`W.EntityFrameworkCore.Dameng` 是一个独立维护的 EF Core 11 关系数据库提供程序，
 直接构建于 `DM.DmProvider` ADO.NET 驱动程序之上。基础包负责数据库行为，不得引用
 任何具体应用框架或应用程序集。
 
@@ -15,7 +15,7 @@
 W.EntityFrameworkCore.Dameng  (共享 SQL/模型/迁移/反向工程 + 官方驱动适配)
         |                    |
         v                    v
-EF Core Relational 10     DM.DmProvider
+EF Core Relational 11     DM.DmProvider
 ```
 
 驱动通过 `W.EntityFrameworkCore.Dameng.Infrastructure.DamengDriver` 桥接：它同时是驱动身份
@@ -59,7 +59,7 @@ BLOB/CLOB/BINARY/VARBINARY/INTERVAL 参数类型、把时间映射的小数秒�
 | 设计时 | 用于迁移的提供程序/注解代码生成；当前模式的[反向工程](reverse-engineering.md)及 dotnet ef 命令行端到端 |
 
 EF 提供程序服务使用可能发生变化的实现 API。因此，该包将 EF Core Relational
-约束为 `>= 10.0.12 && < 11.0.0`，并锁定解析后的依赖项。成功编译是必要条件，
+约束为 `>= 11.0.0 && < 12.0.0`，并锁定解析后的依赖项。成功编译是必要条件，
 但不能作为兼容性证据。
 
 仓库引用 EF 关系数据库规范包只为使用测试工具。目前的规范测试项目没有继承任何
@@ -110,8 +110,7 @@ W 在自报 `8.1.5.60`、UTF-8、明文的已验 profile 上支持保存点及�
 
 ## ADO.NET 边界
 
-`DM.DmProvider` 当前提供 `net9.0` 资产，可在已测试的 .NET 10 进程中运行。
-这是观察到的兼容性，而非原生 .NET 10 驱动程序保证。
+`DM.DmProvider` 当前提供 `net9.0` 资产，已在 .NET 11 进程中与参考达梦实例完成真实连接和回归。
 
 两种驱动的修改命令都使用 EF 单命令批次，不据此声明底层驱动具有减少往返的专用批处理能力。
 官方驱动在已测试资产中的异步 ADO.NET 方法会回退到同步实现，非阻塞 I/O 和取消能力受限；
@@ -137,7 +136,7 @@ W 驱动的异步路径为真实网络异步，取消/期限与失败结果由�
 相关资料：
 
 - [EF Core：编写数据库提供程序](https://learn.microsoft.com/ef/core/providers/writing-a-provider)
-- [EF Core 10 关系数据库包](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Relational/10.0.12)
+- [EF Core 11 关系数据库包](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Relational/11.0.0)
 - [`DM.DmProvider` 包](https://www.nuget.org/packages/DM.DmProvider)
 - [达梦 .NET 编程指南](https://eco.dameng.com/document/dm/zh-cn/pm/net-rogramming-guide.html)
 

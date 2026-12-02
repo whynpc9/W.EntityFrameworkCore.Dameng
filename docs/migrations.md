@@ -29,15 +29,20 @@
 
 ## 准备工具和设计时入口
 
-应用使用的 EF Core 与 `dotnet-ef` 保持同一 10.0.x 行。本仓库锁定
-`Microsoft.EntityFrameworkCore.Relational` 10.0.12：
+应用使用的 EF Core 与 `dotnet-ef` 保持同一 11.0.x 版本线。本仓库锁定
+`Microsoft.EntityFrameworkCore.Relational` 11.0.0：
 
 ```bash
-dotnet tool install --global dotnet-ef --version 10.0.12
+dotnet tool install --global dotnet-ef --version 11.0.0
 ```
 
 启动项目引用 `W.EntityFrameworkCore.Dameng`，并引用 `Microsoft.EntityFrameworkCore.Design`
-（通常设为 `PrivateAssets`）。提供程序程序集带有 `DesignTimeProviderServices`，工具会据此加载达梦设计时服务。
+（通常设为 `PrivateAssets`）。EF Core 11 工具包已移除对该包的依赖，因此启动项目应显式引用。
+工具通过提供程序的 `DesignTimeProviderServices` 加载达梦设计时服务。
+
+EF Core 11 新生成的迁移类名包含时间戳前缀，已有迁移文件与 ID 可继续使用。
+调用 `Database.Migrate()` 时，EF Core 11 默认将未发现迁移视为错误。
+详见 [EF Core 11 行为变更](https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/breaking-changes)。
 
 设计时要能构造 `DbContext`。把连接字符串放在进程环境变量或启动项目自己的机密存储里，
 用 `IDesignTimeDbContextFactory<TContext>` 读出来：

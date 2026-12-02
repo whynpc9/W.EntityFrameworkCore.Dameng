@@ -69,7 +69,7 @@ public sealed class DamengDotNetEfCliFunctionalTests(ITestOutputHelper output)
                 projectDirectory,
                 connectionString,
                 ["build", "--no-restore"]);
-            DamengCliTestHarness.VerifyNestedCopies(providerIdentities, Path.Combine(projectDirectory, "bin", "Debug", "net10.0"));
+            DamengCliTestHarness.VerifyNestedCopies(providerIdentities, Path.Combine(projectDirectory, "bin", "Debug", "net11.0"));
             await RunDotNetAsync(dotnetHost, projectDirectory, connectionString, ["run", "--no-build"], requiresConnection: false);
 #if WDRIVER
             await AssertNestedProjectLoadsPinnedWDriverAsync(dotnetHost, projectDirectory, connectionString);
@@ -351,7 +351,7 @@ public sealed class DamengDotNetEfCliFunctionalTests(ITestOutputHelper output)
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
                 <OutputType>Exe</OutputType>
-                <TargetFramework>net10.0</TargetFramework>
+                <TargetFramework>net11.0</TargetFramework>
                 <Nullable>enable</Nullable>
                 <ImplicitUsings>enable</ImplicitUsings>
               </PropertyGroup>
@@ -490,7 +490,7 @@ public sealed class DamengDotNetEfCliFunctionalTests(ITestOutputHelper output)
             File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "w-damengprovider.manifest.json")));
         var expectedMvid = manifest.RootElement.GetProperty("assemblyMvid").GetString();
         var expectedSha256 = manifest.RootElement.GetProperty("assemblySha256").GetString();
-        var outputDirectory = Path.Combine(projectDirectory, "bin", "Debug", "net10.0");
+        var outputDirectory = Path.Combine(projectDirectory, "bin", "Debug", "net11.0");
 
         Assert.Equal(
             expectedSha256,

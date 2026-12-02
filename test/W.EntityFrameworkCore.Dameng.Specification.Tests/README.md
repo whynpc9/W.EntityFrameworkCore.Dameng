@@ -1,7 +1,7 @@
 # EF Core 关系数据库规范冒烟测试切片
 
 本项目引用 `Microsoft.EntityFrameworkCore.Relational.Specification.Tests`
-10.0.x 以使用共享测试工具，包括 `RelationalTestStore`。目前包含四项提供程序自有测试：
+11.0.x 以使用共享测试工具，包括 `RelationalTestStore`。目前包含四项提供程序自有测试：
 
 - 提供程序/测试存储服务接线；
 - 标量类型往返；

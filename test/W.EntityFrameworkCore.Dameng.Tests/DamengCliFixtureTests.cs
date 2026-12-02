@@ -115,7 +115,7 @@ public sealed class DamengCliFixtureTests
         var directory = DamengCliTestHarness.CreatePrivateDirectory();
         try
         {
-            var stale = Path.Combine(directory, "src", "provider", "bin", "Debug", "net10.0");
+            var stale = Path.Combine(directory, "src", "provider", "bin", "Debug", "net11.0");
             Directory.CreateDirectory(stale);
             File.WriteAllText(Path.Combine(stale, identity.Name + ".dll"), "stale candidate");
             Assert.Equal(assembly.Location, identity.Location);
@@ -225,7 +225,7 @@ public sealed class DamengCliFixtureTests
         {
             File.WriteAllText(Path.Combine(directory, "Synthetic.csproj"), $$"""
                 <Project Sdk="Microsoft.NET.Sdk">
-                  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+                  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
                   <ItemGroup>
                     <FrameworkReference Include="Microsoft.AspNetCore.App" />
                     <Reference Include="W.EntityFrameworkCore.Dameng"><HintPath>{{System.Security.SecurityElement.Escape(provider)}}</HintPath></Reference>
@@ -273,7 +273,7 @@ public sealed class DamengCliFixtureTests
                 File.Delete(Path.Combine(directory, "factory-called.txt"));
                 File.WriteAllText(Path.Combine(directory, "Host.cs"), DamengCliTestHarness.HostSource(scenario != "host"));
                 await RequireSuccess(Dotnet, directory, ["build", "--no-restore", "-m:1", "/nodeReuse:false", "/p:UseSharedCompilation=false", "--disable-build-servers"]);
-                DamengCliTestHarness.VerifyNestedCopies([providerIdentity], Path.Combine(directory, "bin", "Debug", "net10.0"));
+                DamengCliTestHarness.VerifyNestedCopies([providerIdentity], Path.Combine(directory, "bin", "Debug", "net11.0"));
                 await RequireSuccess(Dotnet, directory, ["run", "--no-build"]);
                 var alias = scenario == "alias" ? "Name=ConnectionStrings:UnknownFixture" : DamengCliTestHarness.ConnectionAlias;
                 var result = await DamengCliTestHarness.RunAsync(DamengCliTestHarness.CreateProcess(tool, directory,

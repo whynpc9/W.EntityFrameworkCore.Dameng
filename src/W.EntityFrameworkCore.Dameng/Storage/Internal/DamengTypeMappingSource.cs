@@ -165,8 +165,8 @@ internal sealed class DamengTypeMappingSource : RelationalTypeMappingSource
             ["TIMESTAMP WITH TIME ZONE"] = [DateTimeOffsetStoreType],
             ["TIMESTAMP WITH LOCAL TIME ZONE"] = [DateTimeStoreType],
             ["INTERVAL DAY TO SECOND"] = [TimeSpan],
-            ["JSON"] = [JsonElement, StructuralJson, CreateStoreString("JSON", unicode: true, lob: true)],
-            ["JSONB"] = [JsonElement, StructuralJson, CreateStoreString("JSONB", unicode: true, lob: true)]
+            ["JSON"] = [JsonElement, StructuralJson, CreateStoreString("JSON", unicode: true)],
+            ["JSONB"] = [JsonElement, StructuralJson, CreateStoreString("JSONB", unicode: true)]
         };
 
     private readonly DamengDriver _driver;

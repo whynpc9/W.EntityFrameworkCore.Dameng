@@ -1,18 +1,18 @@
 # W.EntityFrameworkCore.Dameng
 
-这是一个独立维护的非官方达梦数据库 Entity Framework Core 10 关系数据库提供程序。
+这是一个独立维护的非官方达梦数据库 Entity Framework Core 11 关系数据库提供程序。
 默认使用官方 `DM.DmProvider` ADO.NET 驱动程序，不依赖任何具体应用框架。可选的扩展包
 `W.EntityFrameworkCore.Dameng.WDriver`让同一提供程序运行在
 [`W.DamengProvider`](https://github.com/whynpc9/W.DamengProvider) 驱动上，见下文“使用 W.DamengProvider 驱动”。
 
 当前基线面向：
 
-- .NET 10 和 Entity Framework Core 10.0.x；
+- .NET 11 和 Entity Framework Core 11.0.x；
 - 达梦 DM8；已验证实例与证据边界见兼容性矩阵，不声明最低服务器版本；
 - `DM.DmProvider` 8.3.1.47463，使用该包随附的 `net9.0` 资产；
 - 现有数据库和用户模式。本提供程序有意不负责创建或删除物理数据库。
 
-基础包与 W 扩展包均已发布 `0.6.0` 正式版。公开包及实库验收结果见 [0.6.0 发布记录](docs/release-0.6.0.md)。
+已发布的基础包与 W 扩展包 `0.6.0` 面向 EF Core 10。EF Core 11 适配目前在源码中。公开包及实库验收结果见 [0.6.0 发布记录](docs/release-0.6.0.md)。
 
 真实数据库回归覆盖常规查询和 CRUD、键生成与回读、乐观并发、事务、迁移、Unicode/CJK、
 反向工程及[兼容性矩阵](docs/compatibility.md)列出的扩展映射。各能力的驱动、服务器和证据边界

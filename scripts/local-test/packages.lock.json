@@ -1,7 +1,7 @@
 {
   "version": 2,
   "dependencies": {
-    "net10.0": {
+    "net11.0": {
       "DM.DmProvider": {
         "type": "Direct",
         "requested": "[8.3.1.47463, 8.4.0)",

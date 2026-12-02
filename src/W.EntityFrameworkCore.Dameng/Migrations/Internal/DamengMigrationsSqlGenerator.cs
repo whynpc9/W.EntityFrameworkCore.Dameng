@@ -330,6 +330,12 @@ internal sealed class DamengMigrationsSqlGenerator : MigrationsSqlGenerator
         MigrationCommandListBuilder builder,
         bool terminate = true)
     {
+        if (operation.FindAnnotation(RelationalAnnotationNames.JsonIndex) is not null
+            || operation.FindAnnotation(RelationalAnnotationNames.JsonIndexPaths) is not null)
+        {
+            throw new NotSupportedException("Dameng does not support indexes on JSON paths.");
+        }
+
         if (!string.IsNullOrWhiteSpace(operation.Filter))
         {
             throw new NotSupportedException("Dameng does not support filtered indexes.");

@@ -26,4 +26,4 @@ export DOTNET_HOST_PATH="$dotnet_host"
 
 env -u DAMENG_TEST_CONNECTION_STRING -u ConnectionStrings__DamengCliFixture "$dotnet_host" restore "$script_dir/LocalTest.csproj" --locked-mode --disable-parallel -m:1 /nodeReuse:false /p:UseSharedCompilation=false
 env -u DAMENG_TEST_CONNECTION_STRING -u ConnectionStrings__DamengCliFixture "$dotnet_host" build "$script_dir/LocalTest.csproj" --no-restore -m:1 /nodeReuse:false /p:UseSharedCompilation=false --disable-build-servers
-"$dotnet_host" "$script_dir/bin/Debug/net10.0/LocalTest.dll" "$@"
+"$dotnet_host" "$script_dir/bin/Debug/net11.0/LocalTest.dll" "$@"

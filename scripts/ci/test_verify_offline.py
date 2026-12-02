@@ -21,7 +21,7 @@ record = {"kind": KIND, "args": sys.argv[1:],
           "home_exists": pathlib.Path(os.environ["DOTNET_CLI_HOME"]).is_dir()}
 with log.open("a") as stream: stream.write(json.dumps(record) + "\n")
 if os.environ.get("OFFLINE_FAIL_AT") == str(len(prior)): sys.exit(42)
-if sys.argv[1:] == ["--version"]: print("10.0.401")
+if sys.argv[1:] == ["--version"]: print("11.0.100")
 '''
 
 

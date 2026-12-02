@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using W.EntityFrameworkCore.Dameng.FunctionalTests;
 using Xunit;
 
@@ -26,7 +27,10 @@ internal static class DamengTestEnvironment
 [AttributeUsage(AttributeTargets.Method)]
 internal sealed class DamengDatabaseFactAttribute : FactAttribute
 {
-    public DamengDatabaseFactAttribute()
+    public DamengDatabaseFactAttribute(
+        [CallerFilePath] string? sourceFilePath = null,
+        [CallerLineNumber] int sourceLineNumber = 0)
+        : base(sourceFilePath, sourceLineNumber)
     {
         if (string.IsNullOrWhiteSpace(DamengTestEnvironment.ConnectionString))
         {
