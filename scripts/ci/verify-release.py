@@ -51,13 +51,13 @@ def verify(tag, directory):
         paired = base_version()
         if paired.split(".")[0] != major or deps.get(BASE) != f"[{paired}]":
             sys.exit("Extension must reference the exact base version from this checkout")
-    else:
-        packages = ElementTree.parse("Directory.Packages.props")
-        expected = packages.find(f".//PackageVersion[@Include='{EF}']").get("Version")
-        if not re.fullmatch(rf"\[{major}\.\d+\.\d+,{int(major) + 1}\.0\.0\)", expected):
-            sys.exit("EF dependency must be bounded to the tagged major version")
-        if deps.get(EF) != expected:
-            sys.exit("Packed EF dependency differs from Directory.Packages.props")
+
+    packages = ElementTree.parse("Directory.Packages.props")
+    expected = packages.find(f".//PackageVersion[@Include='{EF}']").get("Version")
+    if not re.fullmatch(rf"\[{major}\.\d+\.\d+,{int(major) + 1}\.0\.0\)", expected):
+        sys.exit("EF dependency must be bounded to the tagged major version")
+    if deps.get(EF) != expected:
+        sys.exit("Packed EF dependency differs from Directory.Packages.props")
 
 
 if __name__ == "__main__":

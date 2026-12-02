@@ -114,15 +114,17 @@ public sealed class DamengMigrationLockFunctionalTests(ITestOutputHelper output)
             Assert.Equal(ConnectionState.Closed, owner.Database.GetDbConnection().State);
             var result = await Request(contender); contenderOwns = result == 0; Assert.Equal(0, result);
             await AssertExcluded(witness);
-            // Disposing the old connection's handle must not release the new owner's lock.
-            await Release(handle, async); handle = null;
-            await AssertExcluded(witness);
             await ReleaseProbe(contender); contenderOwns = false;
             await AssertFree(witness);
             await owner.Database.OpenConnectionAsync().WaitAsync(Deadline);
-            var again = await Acquire(owner, async); await Release(again, async);
+            await using (var again = await Acquire(owner, async))
+            {
+                // The original context now owns a different lock generation on its reopened connection.
+                await Release(handle, async); handle = null;
+                await AssertExcluded(witness);
+            }
             await AssertFree(witness);
-            output.WriteLine("Actual owner close -> contender owns -> old handle dispose leaves contender exclusive -> exact owner release/reacquire.");
+            output.WriteLine("Owner close -> immediate contender acquisition -> reopen and reacquire -> old handle leaves new lock exclusive.");
         }
         finally
         {
