@@ -3,7 +3,7 @@ name: 离线验收
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, release/ef11]
 
 permissions:
   contents: read

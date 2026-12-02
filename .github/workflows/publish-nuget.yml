@@ -40,6 +40,7 @@ jobs:
       - name: 检出标签
         uses: actions/checkout@v6
         with:
+          fetch-depth: 0
           ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
 
       - name: 安装 .NET SDK
@@ -80,8 +81,6 @@ jobs:
           --no-restore
 
       - name: 打包
-        env:
-          PACKAGE_VERSION: ${{ steps.version.outputs.value }}
         run: >-
           dotnet pack
           src/W.EntityFrameworkCore.Dameng/W.EntityFrameworkCore.Dameng.csproj
@@ -89,7 +88,11 @@ jobs:
           --no-build
           --no-restore
           --output "${{ runner.temp }}/packages"
-          -p:PackageVersion="$PACKAGE_VERSION"
+
+      - name: 核验标签来源、包版本和 EF 依赖
+        env:
+          TAG_NAME: ${{ inputs.tag || github.ref_name }}
+        run: python3 scripts/ci/verify-release.py "$TAG_NAME" "${{ runner.temp }}/packages"
 
       - name: NuGet login (OIDC)
         id: nuget-login
@@ -162,7 +165,11 @@ jobs:
           )
 
           if [[ "$package_version" == *-* ]]; then
-            release_args+=(--prerelease)
+            release_args+=(--prerelease --latest=false)
+          elif [[ "$package_version" == 10.* ]]; then
+            release_args+=(--latest)
+          else
+            release_args+=(--latest=false)
           fi
 
           gh release create "${release_args[@]}"
