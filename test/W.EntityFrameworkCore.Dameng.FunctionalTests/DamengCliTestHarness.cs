@@ -107,7 +107,7 @@ internal static class DamengCliTestHarness
         Directory.CreateDirectory(directory);
         var action = File.Exists(tool) ? "update" : "install";
         var install = await run(CreateProcess(dotnet, repositoryRoot,
-            ["tool", action, "dotnet-ef", "--version", lockedVersion, "--tool-path", directory], null));
+            ["tool", action, "dotnet-ef", "--version", lockedVersion, "--tool-path", directory, "--allow-downgrade"], null));
         if (install.ExitCode != 0 || !await HasLockedVersionAsync())
             throw new InvalidOperationException("CLI fixture could not establish the locked dotnet-ef version.");
         return tool;

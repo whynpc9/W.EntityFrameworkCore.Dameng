@@ -5,9 +5,10 @@
 `W.EntityFrameworkCore.Dameng.WDriver`让同一提供程序运行在
 [`W.DamengProvider`](https://github.com/whynpc9/W.DamengProvider) 驱动上，见下文“使用 W.DamengProvider 驱动”。
 
-当前基线面向：
+当前源码基线面向：
 
-- .NET 10 和 Entity Framework Core 10.0.x；
+- .NET 10 和 Entity Framework Core `[10.0.0,11.0.0)`，各补丁版本的验证范围见
+  [兼容性矩阵](docs/compatibility.md#ef-core-10-补丁版本)；
 - 达梦 DM8；已验证实例与证据边界见兼容性矩阵，不声明最低服务器版本；
 - `DM.DmProvider` 8.3.1.47463，使用该包随附的 `net9.0` 资产；
 - 现有数据库和用户模式。本提供程序有意不负责创建或删除物理数据库。

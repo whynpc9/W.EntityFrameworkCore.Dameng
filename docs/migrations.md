@@ -29,8 +29,7 @@
 
 ## 准备工具和设计时入口
 
-应用使用的 EF Core 与 `dotnet-ef` 保持同一 10.0.x 行。本仓库锁定
-`Microsoft.EntityFrameworkCore.Relational` 10.0.12：
+安装与应用解析到的 EF Core 补丁版本一致的 `dotnet-ef`。例如，应用使用 EF Core 10.0.12 时：
 
 ```bash
 dotnet tool install --global dotnet-ef --version 10.0.12

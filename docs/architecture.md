@@ -58,9 +58,9 @@ BLOB/CLOB/BINARY/VARBINARY/INTERVAL 参数类型、把时间映射的小数秒�
 | 数据库生命周期 | 连接/表存在性和模式对象管理；不支持创建/删除物理数据库 |
 | 设计时 | 用于迁移的提供程序/注解代码生成；当前模式的[反向工程](reverse-engineering.md)及 dotnet ef 命令行端到端 |
 
-EF 提供程序服务使用可能发生变化的实现 API。因此，该包将 EF Core Relational
-约束为 `>= 10.0.12 && < 11.0.0`，并锁定解析后的依赖项。成功编译是必要条件，
-但不能作为兼容性证据。
+EF 提供程序服务使用可能发生变化的实现 API。NuGet 包将 EF Core Relational 约束为
+`[10.0.0,11.0.0)`。仓库在该范围的下限编译提供程序并锁定解析后的依赖项。
+各补丁版本的构建、包消费和真实数据库证据见[兼容性矩阵](compatibility.md#ef-core-10-补丁版本)。
 
 仓库引用 EF 关系数据库规范包只为使用测试工具。目前的规范测试项目没有继承任何
 上游 `*TestBase` 测试套件，因此它只是冒烟测试切片，而非一致性测试套件。
@@ -137,7 +137,7 @@ W 驱动的异步路径为真实网络异步，取消/期限与失败结果由�
 相关资料：
 
 - [EF Core：编写数据库提供程序](https://learn.microsoft.com/ef/core/providers/writing-a-provider)
-- [EF Core 10 关系数据库包](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Relational/10.0.12)
+- [EF Core 10 关系数据库包](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Relational/10.0.0)
 - [`DM.DmProvider` 包](https://www.nuget.org/packages/DM.DmProvider)
 - [达梦 .NET 编程指南](https://eco.dameng.com/document/dm/zh-cn/pm/net-rogramming-guide.html)
 

@@ -1,6 +1,7 @@
 #pragma warning disable EF1001
 
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Query;
@@ -30,7 +31,10 @@ public sealed class DamengQueryTranslationTests
         Assert.Contains("\"Entities\"", sql, StringComparison.Ordinal);
         Assert.Contains("\"Name\"", sql, StringComparison.Ordinal);
         Assert.Contains("-- :name='达梦'", sql, StringComparison.Ordinal);
-        Assert.Contains("OFFSET :p ROWS FETCH NEXT :p2 ROWS ONLY", sql, StringComparison.Ordinal);
+        var pagination = Regex.Match(sql, @"OFFSET (:\w+) ROWS FETCH NEXT (:\w+) ROWS ONLY");
+        Assert.True(pagination.Success, sql);
+        Assert.Contains($"-- {pagination.Groups[1].Value}='2'", sql, StringComparison.Ordinal);
+        Assert.Contains($"-- {pagination.Groups[2].Value}='5'", sql, StringComparison.Ordinal);
     }
 
     [Fact]

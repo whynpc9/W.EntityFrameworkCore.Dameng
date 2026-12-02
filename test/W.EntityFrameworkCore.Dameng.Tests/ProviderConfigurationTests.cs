@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Dm;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -51,8 +52,10 @@ public sealed class ProviderConfigurationTests
             .ToQueryString();
 
         Assert.Contains("\"Entities\"", sql, StringComparison.Ordinal);
-        Assert.Contains("OFFSET :p ROWS FETCH NEXT :p1 ROWS ONLY", sql, StringComparison.Ordinal);
-        Assert.Contains("-- :p='1'", sql, StringComparison.Ordinal);
+        var pagination = Regex.Match(sql, @"OFFSET (:\w+) ROWS FETCH NEXT (:\w+) ROWS ONLY");
+        Assert.True(pagination.Success, sql);
+        Assert.Contains($"-- {pagination.Groups[1].Value}='1'", sql, StringComparison.Ordinal);
+        Assert.Contains($"-- {pagination.Groups[2].Value}='2'", sql, StringComparison.Ordinal);
     }
 
     [Fact]

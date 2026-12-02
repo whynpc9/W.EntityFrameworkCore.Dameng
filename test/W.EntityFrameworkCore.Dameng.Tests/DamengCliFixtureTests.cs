@@ -80,9 +80,9 @@ public sealed class DamengCliFixtureTests
                 if (request.ArgumentList.Count == 1 && request.ArgumentList[0] == "--version")
                 {
                     queries++;
-                    return Task.FromResult(new DamengCliTestHarness.ProcessResult(0, queries > 1 && updateWorks ? "10.0.12\n" : "10.0.11\n"));
+                    return Task.FromResult(new DamengCliTestHarness.ProcessResult(0, queries > 1 && updateWorks ? "10.0.12\n" : "10.0.15\n"));
                 }
-                Assert.Equal(new[] { "tool", "update", "dotnet-ef", "--version", "10.0.12", "--tool-path", toolDirectory }, request.ArgumentList);
+                Assert.Equal(new[] { "tool", "update", "dotnet-ef", "--version", "10.0.12", "--tool-path", toolDirectory, "--allow-downgrade" }, request.ArgumentList);
                 updates++;
                 return Task.FromResult(new DamengCliTestHarness.ProcessResult(0, "synthetic update"));
             }
