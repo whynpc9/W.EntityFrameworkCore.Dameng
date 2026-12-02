@@ -5,14 +5,31 @@
 `W.EntityFrameworkCore.Dameng.WDriver`让同一提供程序运行在
 [`W.DamengProvider`](https://github.com/whynpc9/W.DamengProvider) 驱动上，见下文“使用 W.DamengProvider 驱动”。
 
+## 选择版本
+
+| 应用使用的 EF Core | 运行时 | 提供程序版本 | 维护分支 |
+| --- | --- | --- | --- |
+| 10.0.12 至 10.x | .NET 10 | `10.0.0` | [main](https://github.com/whynpc9/W.EntityFrameworkCore.Dameng/tree/main)（LTS） |
+| 11.x | .NET 11 | `11.0.0-preview.1`（预览） | [release/ef11](https://github.com/whynpc9/W.EntityFrameworkCore.Dameng/tree/release/ef11) |
+
+两个包按 EF Core 主版本选线。各版本的发布状态见 [NuGet 基础包](https://www.nuget.org/packages/W.EntityFrameworkCore.Dameng) 和 [W 扩展包](https://www.nuget.org/packages/W.EntityFrameworkCore.Dameng.WDriver)。
+
+本分支的安装示例：
+
+```bash
+dotnet add package W.EntityFrameworkCore.Dameng --version 10.0.0
+# 使用 W 驱动的应用安装扩展包，它会引入配对的基础包
+dotnet add package W.EntityFrameworkCore.Dameng.WDriver --version 10.0.0
+```
+
 当前基线面向：
 
-- .NET 10 和 Entity Framework Core 10.0.x；
+- .NET 10 和 Entity Framework Core Relational `[10.0.12,11.0.0)`；
 - 达梦 DM8；已验证实例与证据边界见兼容性矩阵，不声明最低服务器版本；
 - `DM.DmProvider` 8.3.1.47463，使用该包随附的 `net9.0` 资产；
 - 现有数据库和用户模式。本提供程序有意不负责创建或删除物理数据库。
 
-基础包与 W 扩展包均已发布 `0.6.0` 正式版。公开包及实库验收结果见 [0.6.0 发布记录](docs/release-0.6.0.md)。
+历史版本 `0.6.0` 对应 EF Core 10。升级到新版本线时，请同步更新显式引用的基础包和扩展包。见 [0.6.0 发布记录](docs/release-0.6.0.md)。
 
 真实数据库回归覆盖常规查询和 CRUD、键生成与回读、乐观并发、事务、迁移、Unicode/CJK、
 反向工程及[兼容性矩阵](docs/compatibility.md)列出的扩展映射。各能力的驱动、服务器和证据边界
@@ -58,8 +75,8 @@ modelBuilder.Entity<AuditEvent>()
 
 ### 使用 W.DamengProvider 驱动
 
-扩展包 `W.EntityFrameworkCore.Dameng.WDriver 0.6.0` 精确依赖基础包
-`W.EntityFrameworkCore.Dameng 0.6.0` 和 `W.DamengProvider 0.3.2`。
+扩展包 `W.EntityFrameworkCore.Dameng.WDriver 10.0.0` 精确依赖基础包
+`W.EntityFrameworkCore.Dameng 10.0.0` 和 `W.DamengProvider 0.3.2`。
 已发布的 `0.5.0-preview.1` 依赖 W `0.3.1`。改用 `UseDamengWithWDriver`：
 
 ```csharp

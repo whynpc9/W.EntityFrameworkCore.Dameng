@@ -119,7 +119,7 @@ class OfflineOrchestrationTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text()
         self.assertRegex(workflow, r"(?m)^  pull_request:\s*$")
         self.assertRegex(workflow, r"(?m)^  push:\s*$")
-        self.assertIn("branches: [main]", workflow)
+        self.assertIn("branches: [main, release/ef11]", workflow)
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertIn("runs-on: ubuntu-latest", workflow)
         self.assertIn("timeout-minutes: 30", workflow)
