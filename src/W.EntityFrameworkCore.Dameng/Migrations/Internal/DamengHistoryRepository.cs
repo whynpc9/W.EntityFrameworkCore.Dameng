@@ -125,6 +125,9 @@ internal sealed class DamengHistoryRepository(HistoryRepositoryDependencies depe
     {
         Dependencies.MigrationsLogger.AcquiringMigrationLock();
 
+        if (DamengMigrationDatabaseLock.FindOwner(Dependencies.Connection.DbConnection) is not null)
+            throw new InvalidOperationException("This connection already owns the Dameng migrations lock.");
+
         var databaseLock = CreateMigrationDatabaseLock();
         int result;
 
@@ -142,6 +145,7 @@ internal sealed class DamengHistoryRepository(HistoryRepositoryDependencies depe
 
         if (result == 0)
         {
+            databaseLock.TrackOwner();
             return databaseLock;
         }
 
@@ -153,6 +157,9 @@ internal sealed class DamengHistoryRepository(HistoryRepositoryDependencies depe
         CancellationToken cancellationToken = default)
     {
         Dependencies.MigrationsLogger.AcquiringMigrationLock();
+
+        if (DamengMigrationDatabaseLock.FindOwner(Dependencies.Connection.DbConnection) is not null)
+            throw new InvalidOperationException("This connection already owns the Dameng migrations lock.");
 
         var databaseLock = CreateMigrationDatabaseLock();
         int result;
@@ -173,6 +180,7 @@ internal sealed class DamengHistoryRepository(HistoryRepositoryDependencies depe
 
         if (result == 0)
         {
+            databaseLock.TrackOwner();
             return databaseLock;
         }
 
